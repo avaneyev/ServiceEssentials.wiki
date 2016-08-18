@@ -1,4 +1,4 @@
-# Welcome to the ServiceEssentials!
+# Welcome to the Service Essentials!
 **Service Essentials** are an Objective-C library of components that help build complex, extensible applications based on services. Applications built with services have less unwanted coupling and are easier to cover with unit tests. Read more about [Service-Oriented Approach here](https://github.com/avaneyev/ServiceEssentials/wiki/Service-Oriented-Approach).
 Components included in the Service Essentials are the basic building blocks most mobile and desktop applications can benefit from:
 * [Service Locator](https://github.com/avaneyev/ServiceEssentials/wiki/Service-Locator) to register and find services in the application.
