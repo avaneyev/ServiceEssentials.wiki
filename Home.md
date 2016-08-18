@@ -3,7 +3,7 @@
 Components included in the Service Essentials are the basic building blocks most mobile and desktop applications can benefit from:
 * [Service Locator](https://github.com/avaneyev/ServiceEssentials/wiki/Service-Locator) to register and find services in the application.
 * [Data Request Service](https://github.com/avaneyev/ServiceEssentials/wiki/Data-Request-Service) to make network requests
-* [Persistence Service](../master/README.md#persistence-service) to manage persistent data in Core Data storage. 
+* [Persistence Service](github.com/avaneyev/ServiceEssentials/wiki/Persistence-Service) to manage persistent data in Core Data storage. 
 
 ### Getting Started
 Starting with Service Essentials:
