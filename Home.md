@@ -14,3 +14,5 @@ Starting with Service Essentials:
 
 ### License
 Service Essentials are released under the BSD license. See LICENSE for details.
+
+See [credits section](https://github.com/avaneyev/ServiceEssentials/wiki/Credits) for references to other projects that inspired or helped develop Service Essentials.
