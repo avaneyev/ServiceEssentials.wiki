@@ -12,7 +12,7 @@ Features include:
 
 * All methods that manipulate records have 2 versions: synchronous and asynchronous. 
   * Asynchronous version takes a pair of callbacks (`success` and `failure`) and a queue that will be used to invoke the callbacks. 
-  * Synchronous version has a word `Wait` in the method name to highlight the fact that it will block the current thread and wait until the method completes. It returns `YES` if the operation succeeds or `NO` if it fails. In case of failure an error may be returned to the autoreleasing `error` parameter. For an example, see [Creating records](../master/README.md#creating-records)
+  * Synchronous version has a word `Wait` in the method name to highlight the fact that it will block the current thread and wait until the method completes. It returns `YES` if the operation succeeds or `NO` if it fails. In case of failure an error may be returned to the autoreleasing `error` parameter. For an example, see [Creating records](https://github.com/avaneyev/ServiceEssentials/wiki/Persistence-Service#creating-records)
 
 * *Transforms* are a way of preventing Managed Objects from travelling across different components of the application. Using Managed Objects across the application usually implies the complexity of managing object mutability, their belonging to different contexts and non-trivial concurrency model. An alternative to that is to use transient (and preferrably read-only) objects across the application, loading data from managed objects to transient objects and storing transient object as managed. Simply put, *Transforms* are a single point of conversion between managed and transient objects for operations like *create* or *read*.
 
@@ -58,7 +58,7 @@ If explicit nested Managed Object Contexts are needed, there are methods to crea
 
 ## Creating Records
 There are two ways to create records with Persistence Service: individually or by transforming objects.
-* Creating an individual record requires an object class (which **must** be a subclass of `NSManagedObject`) and an initializer block which should assign initial values to the newly created object. The method accept two additional parameters: `obtainPermanentId` determines if permanent ID should be obtained when creating an object in case it is needed for future reference, otherwise a temporary ID will be assigned to the object until it is persisted; `saveOptions` define how the result of the operation is persisted (see [basics](../master/README.md#persistence-service-basics) for details).
+* Creating an individual record requires an object class (which **must** be a subclass of `NSManagedObject`) and an initializer block which should assign initial values to the newly created object. The method accept two additional parameters: `obtainPermanentId` determines if permanent ID should be obtained when creating an object in case it is needed for future reference, otherwise a temporary ID will be assigned to the object until it is persisted; `saveOptions` define how the result of the operation is persisted (see [basics](https://github.com/avaneyev/ServiceEssentials/wiki/Persistence-Service#persistence-service-basics) for details).
 **Note:** Initializer is invoked on the managed context queue.
   * Asynchronous:
   ```objective-c
@@ -107,7 +107,7 @@ There are two ways to create records with Persistence Service: individually or b
   
 ## Fetching Records (Read-Only)
 There are three ways to read the data provided by the Persistence Service: fetch-transform, fetch with manual processing, and fetch by IDs with manual processing.
-**Warning:** Managed objects that are sent to processing blocks are mutable (as normal managed objects), but the service is going to make best effort to detect if objects were modified, and will raise an error in that case. Methods capble of fetching and updating records should be used if objects need to be modified. See [Updating Records](../master/README.md#updating-records-fetch-for-writing).
+**Warning:** Managed objects that are sent to processing blocks are mutable (as normal managed objects), but the service is going to make best effort to detect if objects were modified, and will raise an error in that case. Methods capble of fetching and updating records should be used if objects need to be modified. See [Updating Records](https://github.com/avaneyev/ServiceEssentials/wiki/Persistence-Service#updating-records-fetch-for-writing).
 * *Fetch-transform* is the opposite of create transform. It allows fetching records and simultaneously transforming them to objects of a different kind so that they have no relation to the managed store and can be used across the application. Fetch-transform takes in an object class (which **must** be a subclass of `NSManagedObject`), optional fetch parameters, and a transform block which takes in an object of requested class and returns a transformed object. Transform is invoked for each fetched object on the managed context queue. The result of the operation is an array of transformed objects.
   * Asynchronous:
   ```objective-c
@@ -194,7 +194,7 @@ There are three ways to read the data provided by the Persistence Service: fetch
   ```
 
 ## Updating Records (Fetch for Writing)
-Updating records is very similar to reading them. The difference is that there is no transform - only manual update is available - and preocessing blocks now have a return value that determines how the changes should be persisted. For available persistence options see [basics](../master/README.md#persistence-service-basics)
+Updating records is very similar to reading them. The difference is that there is no transform - only manual update is available - and preocessing blocks now have a return value that determines how the changes should be persisted. For available persistence options see [basics](https://github.com/avaneyev/ServiceEssentials/wiki/Persistence-Service#persistence-service-basics)
 
 There are two ways to select records for updating - with a query and with a list of record IDs.
 * Updating records with a query takes the same parameters as read-only fetch does - object class and optional query parameters.
