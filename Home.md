@@ -12,5 +12,5 @@ Starting with Service Essentials:
 * Add frameworks that Service Essentials depend on: `CoreData`, `MobileCoreServices`, `SystemConfiguration`. Add `UIKit` for iOS applications as well.
 * Add `-ObjC` linker flag.
 
- ### License
+### License
 Service Essentials are released under the BSD license. See LICENSE for details.
